@@ -1,0 +1,26 @@
+# Dependencies and builds
+node_modules/
+/frontend/dist/
+/backend/vendor/
+/backend/public/build/
+/backend/public/storage
+
+# Secrets and local settings
+.env
+.env.*
+!.env.example
+/backend/auth.json
+/.claude/
+
+# Laravel working files
+/backend/storage/*.key
+/backend/storage/logs/*.log
+/backend/database/*.sqlite*
+.phpunit.result.cache
+
+# Editors and system
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+*.log

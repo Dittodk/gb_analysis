@@ -1,0 +1,14 @@
+{
+  "name": "gb-analysis",
+  "private": true,
+  "scripts": {
+    "setup": "npm --prefix frontend ci && cd backend && composer run setup",
+    "start": "node scripts/start.mjs",
+    "dev": "npm --prefix frontend run dev",
+    "dev:api": "cd backend && php artisan serve",
+    "dev:queue": "cd backend && php artisan queue:work",
+    "demo": "node frontend/scripts/send-demo.mjs",
+    "build": "npm --prefix frontend run build",
+    "test": "npm --prefix frontend test && cd backend && php artisan test"
+  }
+}
