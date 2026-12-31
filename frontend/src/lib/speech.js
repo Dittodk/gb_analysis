@@ -38,9 +38,11 @@ export const warmUp = () => canSpeak && synth.getVoices() // the first call make
 let run = 0 // goes up when a new answer starts or reading is stopped, which ends the reading before it
 let place = null // { list, i }: the answer being read and the line it has reached
 let current // held here because browsers can drop an utterance nobody refers to, and then never report its end
+/** The voices built into Windows are slow, so they are sped up. Phone and online voices already speak at a normal pace. */
+export const rateFor = (v) => (v?.localService && v.name.startsWith('Microsoft') ? 1.35 : 1)
 function utter(text, volume) {
   const u = current = new SpeechSynthesisUtterance(text), v = voice()
-  u.volume = volume; u.lang = v?.lang || 'en-IN'; u.rate = 1.35; if (v) u.voice = v
+  u.volume = volume; u.lang = v?.lang || 'en-IN'; u.rate = rateFor(v); if (v) u.voice = v
   return u
 }
 function quiet() { run++; if (canSpeak) synth.cancel() }

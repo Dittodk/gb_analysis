@@ -8,7 +8,7 @@ globalThis.speechSynthesis = {
   speaking: false, pending: false, paused: false, getVoices: () => [], cancel() { this.speaking = false }, resume() {},
   speak(u) { this.speaking = true; setTimeout(() => { if (u.text === 'l2' && !cut) { cut = true; this.speaking = false; return u.onerror({ error: 'interrupted' }) } u.onstart?.(); said.push(u.text); this.speaking = false; if (u.text !== 'l4') u.onend?.() }, 5) },
 }
-const { speakable, lines, speak, hush, pause, resume } = await import('../src/lib/speech.js')
+const { speakable, lines, speak, hush, pause, resume, rateFor } = await import('../src/lib/speech.js')
 import { mockSnapshot, mockMeta } from '../src/data/mock.js'
 import { QUESTIONS, answer } from '../src/lib/summary.js'
 
@@ -41,4 +41,8 @@ test('sound off then on carries on from the same line', async () => {
   resume(); await wait(400); assert.deepEqual([...new Set(said)], all)
   said.length = 0; resume(); await wait(50); assert.equal(said.length, 0) // finished: nothing left to repeat
   speak(['e1', 'e2'], true); await wait(50); assert.equal(said.length, 0); resume(); await wait(100); assert.deepEqual(said, ['e1', 'e2'])
+})
+test('only the slow Windows voices are sped up', () => {
+  assert.equal(rateFor({ name: 'Microsoft Heera - English (India)', localService: true }), 1.35)
+  for (const v of [undefined, { name: 'English India', localService: true }, { name: 'Rishi', localService: true }, { name: 'Google UK English Female', localService: false }, { name: 'Microsoft Neerja Online (Natural) - English (India)', localService: false }]) assert.equal(rateFor(v), 1)
 })
