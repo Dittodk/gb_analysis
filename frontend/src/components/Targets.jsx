@@ -25,7 +25,7 @@ export default function Targets({ m, onSaved }) {
   }
   return (
     <form onSubmit={save}>
-      <PageHead title="Sales targets" sub={`Monthly net sales target for each branch, in rupees${usingDummyData ? ' · Saved in this browser until the API is connected' : ''}`}
+      <PageHead title="Sales targets" sub={`Monthly net sales target for each branch, in rupees.${usingDummyData ? ' Saved in this browser until the API is connected.' : ''}`}
         actions={<><select className="btn" aria-label="Financial year" value={fy} onChange={(e) => setFy(+e.target.value)}>{[now - 1, now, now + 1].map((y) => <option key={y} value={y}>{fyLabel(y)}</option>)}</select>
           <button className="btn primary" disabled={!changed.length || broken || state === 'saving'}>{state === 'saving' ? 'Saving…' : 'Save targets'}</button></>} />
       <div className="fillbar"><label htmlFor="up">Set from last year’s sales plus</label><input id="up" type="number" min="-50" max="200" value={up} onChange={(e) => setUp(e.target.value)} />%<button type="button" className="btn" onClick={fill} disabled={up === '' || !Number.isFinite(+up)}>Fill in</button>

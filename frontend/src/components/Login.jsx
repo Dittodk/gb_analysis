@@ -11,14 +11,15 @@ export default function Login({ onDone }) {
   }
   return (
     <main className="login">
-      <form className="card" onSubmit={submit}>
-        <img src="/logo.png" alt="Ganga Bakery &amp; Sweets, since 1988" width="168" height="168" />
-        <h1>Ganga Bakers Business Analysis</h1>
+      <div className="wall"><img src="/logo-white.png" alt="Ganga Bakery &amp; Sweets, since 1988" width="462" height="462" /></div>
+      <form onSubmit={submit}>
+        <h1>Business Analysis</h1>
+        <p>Sales, stock, footfall and accounts for all nine branches.</p>
         <label>Username<input name="username" autoComplete="username" autoCapitalize="none" spellCheck="false" required autoFocus /></label>
         <label>Password<input name="password" type="password" autoComplete="current-password" required /></label>
         {error && <p className="wrong" role="alert">{error}</p>}
         <button className="btn primary" disabled={busy}>{busy ? 'Signing in…' : 'Sign in'}</button>
-        {usingDummyData && <p className="hint">Demo with dummy data</p>}
+        {usingDummyData && <p className="hint">This is a demo. All figures are made up.</p>}
       </form>
     </main>
   )

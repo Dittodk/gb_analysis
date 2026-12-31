@@ -19,10 +19,10 @@ export default function BranchCards({ m, actions, onPick }) {
   }, [m])
   return (
     <>
-      <PageHead title="Dashboard" sub={`Every branch side by side · ${fmtDate(m.from)} to ${fmtDate(m.to)}`} actions={actions} />
+      <PageHead title="Every branch, side by side" sub="Choose a branch to open its dashboard." scope={`${fmtDate(m.from)} to ${fmtDate(m.to)}`} actions={actions} />
       <div className="branches">
         {v.cards.map((b) => (
-          <button key={b.id} className={`card bcard${b.selected ? ' on' : ''}`} onClick={() => onPick(b.id)}>
+          <button key={b.id} className={`bcard${b.selected ? ' on' : ''}`} onClick={() => onPick(b.id)}>
             <span className="bname">{b.name}</span><span className="value">{inr(b.net)}</span>
             <span className={`delta ${b.g == null ? '' : b.g >= 0 ? 'good' : 'bad'}`}>{b.g == null ? 'No earlier period' : `${b.g >= 0 ? '+' : ''}${pct(b.g)} on previous period`}</span>
             <Spark data={b.spark} />
@@ -31,9 +31,9 @@ export default function BranchCards({ m, actions, onPick }) {
         ))}
       </div>
       <div className="charts">
-        <section className="card span4 tall"><h2>Actual against target</h2><p className="sub">Thin bar is actual, wide bar is target</p><Chart option={v.bullet} label="Actual against target by branch" /></section>
-        <section className="card span2 tall"><h2>Visitors and margin</h2><p className="sub">Bubble size is net sales</p><Chart option={v.bubble} label="Visitors and margin by branch" /></section>
-        <section className="card span6"><h2>Category mix</h2><p className="sub">Share of net sales in each branch</p><Chart option={v.mix} label="Category mix by branch" /></section>
+        <section className="cell span4 tall"><h2>Actual against target</h2><p className="sub">Thin bar is actual, wide bar is target</p><Chart option={v.bullet} label="Actual against target by branch" /></section>
+        <section className="cell span2 tall"><h2>Visitors and margin</h2><p className="sub">Bubble size is net sales</p><Chart option={v.bubble} label="Visitors and margin by branch" /></section>
+        <section className="cell span6"><h2>Category mix</h2><p className="sub">Share of net sales in each branch</p><Chart option={v.mix} label="Category mix by branch" /></section>
       </div>
     </>
   )

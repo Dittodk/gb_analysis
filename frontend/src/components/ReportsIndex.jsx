@@ -12,7 +12,7 @@ export default function ReportsIndex({ f }) {
     <>
       <PageHead title="All reports" sub={`${total} reports in ${GROUPS.length} groups`} actions={<label className="find"><Search size={16} aria-hidden="true" /><span className="sr">Find a report</span><input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Find a report" /></label>} />
       <div className="index">
-        {groups.map((g) => <section key={g.id} className="card"><h2>{g.title}</h2><ul>{g.reports.map((r) => <li key={r.id}><Link to={f.link(`/reports/${g.id}/${r.id}`)}>{r.title}</Link></li>)}</ul></section>)}
+        {groups.map((g) => <section key={g.id}><h2>{g.title}</h2><ul>{g.reports.map((r) => <li key={r.id}><Link to={f.link(`/reports/${g.id}/${r.id}`)}>{r.title}</Link></li>)}</ul></section>)}
         {groups.length === 0 && <p className="empty">No report matches “{q}”.</p>}
       </div>
     </>

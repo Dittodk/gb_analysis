@@ -11,10 +11,10 @@ export const THEMES = {
   dark: {
     s: ['#e76624', '#338ced', '#00a888', '#d28e05', '#e24d8b', '#0aac23', '#9887ef', '#eb6263'],
     seq: ['#732307', '#a3340c', '#cf4716', '#f2602f', '#f7966a', '#fbbd9f', '#fddccd'], ord: ['#fddccd', '#fbbd9f', '#f7966a', '#f2602f', '#cf4716', '#a3340c'],
-    surface: '#191919', ink: '#efefef', ink2: '#9c9c9c', grid: '#303030', axis: '#474747', mute: '#555b64', track: '#432417', mid: '#383838', up: '#338ced', down: '#eb6263', good: '#0aac23', warn: '#fbb315', bad: '#dc3c3d',
+    surface: '#161616', ink: '#efefef', ink2: '#9c9c9c', grid: '#303030', axis: '#474747', mute: '#555b64', track: '#432417', mid: '#383838', up: '#338ced', down: '#eb6263', good: '#0aac23', warn: '#fbb315', bad: '#dc3c3d',
   },
 }
-const FONT = 'system-ui, -apple-system, "Segoe UI", sans-serif'
+const FONT = '"Anek Latin Variable", system-ui, sans-serif'
 export const esc = (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`)
 const f = (k) => FMT[k] || FMT.num
 const af = (k) => AXIS[k] || AXIS.num

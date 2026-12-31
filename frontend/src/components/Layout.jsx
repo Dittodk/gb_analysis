@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { NavLink, useLocation } from 'react-router-dom'
 import { LayoutDashboard, Clock, BadgePercent, Croissant, ClipboardCheck, Footprints, FileText, Target, ChevronDown, Menu, X, Moon, Sun, Store, CalendarDays, LogOut } from 'lucide-react'
 import { GROUPS } from '../reports/index.js'
-import { PERIODS, fmtDate } from '../lib/dates.js'
+import { PERIODS } from '../lib/dates.js'
 import { signOut, usingDummyData } from '../data/api.js'
 
 const SECTIONS = [
@@ -73,7 +73,7 @@ export default function Layout({ f, branch, branches, meta, range, theme, setThe
               <input type="date" aria-label="To" value={range.to} min={meta.dataStart} max={meta.asOf} onChange={(e) => e.target.value && f.set({ from: range.from, to: e.target.value })} />
             </div>
           )}
-          <span className="when">{range && f.period !== 'custom' && (range.from === range.to ? fmtDate(range.to) : `${fmtDate(range.from)} – ${fmtDate(range.to)}`)}</span>
+          <span className="when" />
           {usingDummyData && <span className="tag" title="Figures are made up until the webhook API is connected">Dummy data</span>}
           <button className="icon" onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')} aria-label={theme === 'dark' ? 'Use light colours' : 'Use dark colours'}>{theme === 'dark' ? <Sun size={20} /> : <Moon size={20} />}</button>
           <button className="icon" onClick={signOut} aria-label="Sign out" title="Sign out"><LogOut size={20} /></button>

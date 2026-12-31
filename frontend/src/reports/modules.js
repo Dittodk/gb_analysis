@@ -16,7 +16,7 @@ export const dashboard = {
           ? chart('Net sales against the previous period', C.area(m.trend.map((r) => r.label), [{ name: 'This period', data: vals(m.trend, 'net') }, { name: 'Previous period', data: vals(prev, 'net'), color: 'mute' }]), 'Day by day', wide)
           : chart('Net sales', C.area(t.rows.map((r) => r.label), [{ name: 'Net sales', data: vals(t.rows, 'net') }]), t.sub, wide),
         chart('Sales target', C.gauge(T.achieved, 'of target achieved'), 'Set targets under Sales targets'),
-        m.isAll ? chart('Branch sales', C.bars(bItems(m, 'net')), 'Ranked by net sales') : chart(`${m.branchName} among all branches`, C.bars(bItems(m, 'net')), 'Ranked by net sales'),
+        chart(m.isAll ? 'Branch profit' : `${m.branchName} profit among all branches`, C.bars(bItems(m, 'np')), 'Ranked by net profit'),
         chart('Payment modes', C.donut(payItems(m)), 'Collections including GST'),
         chart('Category mix', C.treemap(catTree(m)), 'Box size is net sales', wide),
         chart('From sales to profit', C.waterfall(profitSteps(m)), 'What each cost takes away', wide),

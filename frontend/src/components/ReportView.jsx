@@ -7,8 +7,17 @@ import { FMT } from '../lib/format.js'
 import { fmtDate } from '../lib/dates.js'
 import { useFilters } from '../lib/useFilters.js'
 
-export function PageHead({ title, sub, actions }) {
-  return <div className="head"><div><h1>{title}</h1><p>{sub}</p></div><div className="actions">{actions}</div></div>
+/** The signboard at the top of every page */
+export function PageHead({ title, sub, scope, actions, children }) {
+  return (
+    <header className={children ? 'sign tall' : 'sign'}>
+      <div className="signrow">
+        <div><h1>{title}</h1>{sub && <p>{sub}</p>}{scope && <p className="scope">{scope}</p>}</div>
+        <div className="actions">{actions}</div>
+      </div>
+      {children}
+    </header>
+  )
 }
 
 /** Fills every row of the six-column grid: a wide card sits beside a normal one, and leftovers stretch */
@@ -26,7 +35,7 @@ export function pack(charts) {
   return out
 }
 
-export default function ReportView({ m, report, group, actions }) {
+export default function ReportView({ m, report, group, actions, title, sub, sign }) {
   const f = useFilters()
   const v = useMemo(() => report.build(m), [m, report])
   const charts = useMemo(() => pack(v.charts.filter(Boolean)), [v])
@@ -34,8 +43,8 @@ export default function ReportView({ m, report, group, actions }) {
   const notes = [report.fixed, v.note].filter(Boolean)
   return (
     <>
-      <PageHead title={report.title} sub={[report.desc || group?.title, `${m.branchName}, ${span}`].filter(Boolean).join(' · ')}
-        actions={<>{actions}{v.action && <Link className="btn" to={f.link(v.action.to)}>{v.action.label}</Link>}<button className="btn" onClick={() => window.print()}><Printer size={16} aria-hidden="true" />Print</button></>} />
+      <PageHead title={title || report.title} sub={sub || report.desc || group?.title} scope={`${m.branchName}, ${span}`}
+        actions={<>{actions}{v.action && <Link className="btn" to={f.link(v.action.to)}>{v.action.label}</Link>}<button className="btn" onClick={() => window.print()}><Printer size={16} aria-hidden="true" />Print</button></>}>{sign}</PageHead>
       {notes.map((n) => <p className="note" key={n}><Info size={16} aria-hidden="true" />{n}</p>)}
       <dl className="kpis" data-n={v.kpis.length}>{v.kpis.map((k) => <Kpi key={k.label} k={k} />)}</dl>
       {v.recs?.length > 0 && <Recommendations recs={v.recs} />}
@@ -43,7 +52,7 @@ export default function ReportView({ m, report, group, actions }) {
       {charts.length === 0 && !v.empty && <p className="empty">Nothing to show for this branch and period.</p>}
       <div className="charts">
         {charts.map((c) => (
-          <section key={c.title} className={`card span${c.span}${c.tall ? ' tall' : ''}`}>
+          <section key={c.title} className={`cell span${c.span}${c.tall ? ' tall' : ''}`}>
             <h2>{c.title}</h2>{c.sub && <p className="sub">{c.sub}</p>}
             <Chart option={c.option} label={`${c.title}. The figures are in the table below.`} />
           </section>
@@ -75,7 +84,7 @@ function Recommendations({ recs }) {
   return (
     <ol className="recs">
       {recs.slice(0, 6).map((r) => (
-        <li key={r.title} className="card">
+        <li key={r.title}>
           <span className={`prio ${r.priority.toLowerCase()}`}>{r.priority} priority</span>
           <h2>{r.title}</h2><p>{r.finding}</p>
           <p className="gain">{r.once ? <>Could free about <strong>{FMT.inr(r.impact)}</strong>, one time</> : <>Could add about <strong>{FMT.inr(r.impact)}</strong> a month</>}</p>

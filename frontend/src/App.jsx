@@ -12,6 +12,9 @@ import BranchCards from './components/BranchCards.jsx'
 import ReportsIndex from './components/ReportsIndex.jsx'
 import Targets from './components/Targets.jsx'
 import Login from './components/Login.jsx'
+import Counter from './components/Counter.jsx'
+import { inr, pct } from './lib/format.js'
+import { growth } from './lib/model.js'
 
 export default function App() {
   const [signedIn, setSignedIn] = useState(isSignedIn)
@@ -88,5 +91,7 @@ function Dashboard({ m, f }) {
       <button aria-pressed={view === 'branch'} onClick={() => setView('branch')}>Branch based</button>
     </div>
   )
-  return view === 'common' ? <ReportView m={m} report={MODULES.dashboard} actions={tabs} /> : <BranchCards m={m} actions={tabs} onPick={(id) => { f.setBranch(id); setView('common') }} />
+  const g = growth(m.T.net, m.P?.net), when = m.len === 1 ? 'in one day' : `in ${m.len} days`
+  const sub = !Number.isFinite(g) ? undefined : Math.abs(g) < 0.0005 ? 'Level with the period before.' : `${g > 0 ? 'Up' : 'Down'} ${pct(Math.abs(g))} on the ${m.len === 1 ? 'day' : `${m.len} days`} before.`
+  return view === 'common' ? <ReportView m={m} report={MODULES.dashboard} actions={tabs} title={`${inr(m.T.net)} sold ${when}`} sub={sub} sign={<Counter m={m} onPick={f.setBranch} />} /> : <BranchCards m={m} actions={tabs} onPick={(id) => { f.setBranch(id); setView('common'); scrollTo(0, 0) }} />
 }
