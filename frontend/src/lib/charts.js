@@ -4,14 +4,14 @@ import { FMT, AXIS } from './format.js'
 
 export const THEMES = {
   light: {
-    s: ['#257de0', '#f47230', '#00b894', '#f2a600', '#ee7fac', '#008a17', '#6a4ce2', '#ec4647'],
-    seq: ['#cce3fd', '#9dc8f7', '#6aabf1', '#338ced', '#2370cd', '#1757ac', '#0e3d7e'], ord: ['#0e3d7e', '#1757ac', '#2370cd', '#338ced', '#6aabf1', '#84b9f3'],
-    surface: '#ffffff', ink: '#191919', ink2: '#666666', grid: '#e7e7e7', axis: '#c2c2c2', mute: '#c9ced6', track: '#e3eefb', mid: '#efefef', up: '#257de0', down: '#ec4647', good: '#0aac23', warn: '#fbb315', bad: '#dc3c3d',
+    s: ['#f2602f', '#257de0', '#00b894', '#f2a600', '#ee7fac', '#008a17', '#6a4ce2', '#ec4647'],
+    seq: ['#fddccd', '#fbbd9f', '#f7966a', '#f2602f', '#cf4716', '#a3340c', '#732307'], ord: ['#732307', '#a3340c', '#cf4716', '#f2602f', '#f7966a', '#f9ab86'],
+    surface: '#ffffff', ink: '#191919', ink2: '#666666', grid: '#e7e7e7', axis: '#c2c2c2', mute: '#c9ced6', track: '#fde6dc', mid: '#efefef', up: '#257de0', down: '#ec4647', good: '#0aac23', warn: '#fbb315', bad: '#dc3c3d',
   },
   dark: {
-    s: ['#338ced', '#e76624', '#00a888', '#d28e05', '#e24d8b', '#0aac23', '#9887ef', '#eb6263'],
-    seq: ['#0e3d7e', '#1757ac', '#2370cd', '#338ced', '#6aabf1', '#9dc8f7', '#cce3fd'], ord: ['#cce3fd', '#9dc8f7', '#6aabf1', '#338ced', '#2370cd', '#1757ac'],
-    surface: '#191919', ink: '#efefef', ink2: '#9c9c9c', grid: '#303030', axis: '#474747', mute: '#555b64', track: '#23364d', mid: '#383838', up: '#338ced', down: '#eb6263', good: '#0aac23', warn: '#fbb315', bad: '#dc3c3d',
+    s: ['#e76624', '#338ced', '#00a888', '#d28e05', '#e24d8b', '#0aac23', '#9887ef', '#eb6263'],
+    seq: ['#732307', '#a3340c', '#cf4716', '#f2602f', '#f7966a', '#fbbd9f', '#fddccd'], ord: ['#fddccd', '#fbbd9f', '#f7966a', '#f2602f', '#cf4716', '#a3340c'],
+    surface: '#191919', ink: '#efefef', ink2: '#9c9c9c', grid: '#303030', axis: '#474747', mute: '#555b64', track: '#432417', mid: '#383838', up: '#338ced', down: '#eb6263', good: '#0aac23', warn: '#fbb315', bad: '#dc3c3d',
   },
 }
 const FONT = 'system-ui, -apple-system, "Segoe UI", sans-serif'
@@ -164,7 +164,7 @@ export const waterfall = (items, fmt = 'inr') => (T) => {
     tooltip: { trigger: 'item', formatter: (p) => `${esc(d[p.dataIndex].name)}<br><b>${f(fmt)(d[p.dataIndex].value)}</b>` },
     series: [{ type: 'custom', data: d.map((x, i) => [i, x.lo, x.hi]), encode: { x: 0, y: [1, 2] }, renderItem: (p, api) => {
       const x = d[p.dataIndex], a = api.coord([api.value(0), api.value(2)]), b = api.coord([api.value(0), api.value(1)]), w = Math.min(40, api.size([1, 0])[0] * 0.62)
-      return { type: 'group', children: [{ type: 'rect', shape: { x: a[0] - w / 2, y: a[1], width: w, height: Math.max(2, b[1] - a[1]), r: 3 }, style: { fill: x.total ? T.s[0] : x.value >= 0 ? T.s[2] : T.s[7] } }, { type: 'text', style: { text: af(fmt)(x.value), x: a[0], y: a[1] - 5, fill: T.ink2, fontSize: 11, align: 'center', verticalAlign: 'bottom' } }] }
+      return { type: 'group', children: [{ type: 'rect', shape: { x: a[0] - w / 2, y: a[1], width: w, height: Math.max(2, b[1] - a[1]), r: 3 }, style: { fill: x.total ? T.s[1] : x.value >= 0 ? T.s[2] : T.s[7] } }, { type: 'text', style: { text: af(fmt)(x.value), x: a[0], y: a[1] - 5, fill: T.ink2, fontSize: 11, align: 'center', verticalAlign: 'bottom' } }] }
     } }],
   })
 }
@@ -221,7 +221,7 @@ export const heatmap = (x, y, cells, fmt = 'inr', o = {}) => (T) => {
   return base(T, {
     grid: grid(false, { bottom: 40, right: 6 }), tooltip: { formatter: (p) => `${esc(y[p.data[1]])} · ${esc(x[p.data[0]])}<br><b>${f(fmt)(p.data[2])}</b>` },
     xAxis: catAxis(T, x, { axisLine: { show: false }, ...(x.length <= 9 && { axisLabel: { color: T.ink2, fontSize: 10, interval: 0, width: 56, overflow: 'break' } }) }), yAxis: names(T, y),
-    visualMap: visual(T, vals, fmt, o.diverging ? { min: -m, max: m, text: [f(fmt)(m), f(fmt)(-m)], inRange: { color: [T.s[7], T.mid, T.s[0]] } } : {}),
+    visualMap: visual(T, vals, fmt, o.diverging ? { min: -m, max: m, text: [f(fmt)(m), f(fmt)(-m)], inRange: { color: [T.down, T.mid, T.up] } } : {}),
     series: [{ type: 'heatmap', data: cells, itemStyle: { borderColor: T.surface, borderWidth: 2, borderRadius: 3 } }],
   })
 }

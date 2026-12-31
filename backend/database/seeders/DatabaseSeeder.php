@@ -11,10 +11,10 @@ class DatabaseSeeder extends Seeder
     {
         $this->call(MasterDataSeeder::class);
 
-        // A sign-in for this computer only. On a server use: php artisan gb:user <email>
+        // A sign-in for this computer only. On a server use: php artisan gb:user <username>
         $admin = config('ganga.local_admin');
         if (app()->isLocal() && $admin['password']) {
-            User::firstOrCreate(['email' => $admin['email']], ['name' => 'Local admin', 'password' => $admin['password']]);
+            User::updateOrCreate(['username' => $admin['username']], ['name' => 'Local admin', 'password' => $admin['password']]);
         }
     }
 }

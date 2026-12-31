@@ -12,7 +12,7 @@ $text = ['required', 'string', 'max:120'];
 
 return [
     // Added by the seeder when APP_ENV=local, never on a server
-    'local_admin' => ['email' => env('LOCAL_ADMIN_EMAIL', 'admin@ganga.test'), 'password' => env('LOCAL_ADMIN_PASSWORD')],
+    'local_admin' => ['username' => env('LOCAL_ADMIN_USERNAME', 'gbadmin'), 'password' => env('LOCAL_ADMIN_PASSWORD')],
 
     // One shared secret per sender. Requests are signed with it.
     'webhook_secrets' => [

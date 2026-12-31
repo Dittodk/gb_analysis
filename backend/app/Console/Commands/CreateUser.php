@@ -8,15 +8,15 @@ use Illuminate\Support\Str;
 
 class CreateUser extends Command
 {
-    protected $signature = 'gb:user {email}';
+    protected $signature = 'gb:user {username}';
 
     protected $description = 'Add someone who can sign in, or change their password';
 
     public function handle(): int
     {
-        $email = $this->argument('email');
-        if (! filter_var($email, FILTER_VALIDATE_EMAIL)) {
-            $this->error('That is not an email address.');
+        $username = Str::lower($this->argument('username'));
+        if (! preg_match('/^[a-z0-9._@-]{3,100}$/', $username)) {
+            $this->error('Use 3 or more letters, numbers, dots, dashes or underscores.');
 
             return self::FAILURE;
         }
@@ -26,9 +26,9 @@ class CreateUser extends Command
 
             return self::FAILURE;
         }
-        $user = User::updateOrCreate(['email' => $email], ['name' => Str::before($email, '@'), 'password' => $password]);
+        $user = User::updateOrCreate(['username' => $username], ['name' => $username, 'password' => $password]);
         $user->tokens()->delete(); // a new password signs out every device
-        $this->info("$email can now sign in.");
+        $this->info("$username can now sign in.");
 
         return self::SUCCESS;
     }

@@ -23,7 +23,7 @@ export const dashboard = {
         chart('Busy hours', C.radial(m.hours.map((h) => ({ name: h.label, value: h.net }))), 'Net sales round the clock'),
         chart('Visitors to bills', C.funnel([{ name: 'Visitors', value: T.visitors }, { name: 'Bills', value: T.bills }, { name: 'UPI bills (est.)', value: T.bills * ratio(T.pay[0], sum(T.pay, (v) => v)) }]), 'UPI bills estimated from UPI share of value'),
         chart('Average day by weekday', C.columns(wd.map((d) => ({ name: d.name, value: d.net }))), 'Mean net sales'),
-        chart('Daily sales calendar', C.calendar(daily.map((d) => [d.key, d.net])), 'Darker means higher sales', wide),
+        chart('Daily sales calendar', C.calendar(daily.map((d) => [d.key, d.net])), 'See the scale below sales', wide),
       ],
       tableTitle: 'Branch summary',
       columns: [txt('name', 'Branch'), col('net', 'Net sales', 'inrFull', true), col('target', 'Target', 'inrFull', true), col('achieved', 'Achieved', 'pct'), col('bills', 'Bills', 'num', true), col('gm', 'Gross margin', 'pct'), col('np', 'Net profit', 'inrFull', true), col('conv', 'Conversion', 'pct')],
@@ -43,7 +43,7 @@ export const hourly = {
     return {
       kpis: [kpi('Busiest hour', peak.label, 'text', undefined, { note: `${(peak.share * 100).toFixed(1)}% of sales` }), kpi('Quietest hour', quiet.label, 'text', undefined, { note: `${(quiet.share * 100).toFixed(1)}% of sales` }), kpi('Sales per open hour', m.T.net / n / H.length / m.ids.length, 'inr', undefined, { note: 'Per branch' }), kpi('Bills per open hour', m.T.bills / n / H.length / m.ids.length, 'num1', undefined, { note: 'Per branch' })],
       charts: [
-        chart('Hour and weekday', C.heatmap(H.map((h) => h.label), DOW, m.hourGrid('net')), 'Darker means higher net sales', wide),
+        chart('Hour and weekday', C.heatmap(H.map((h) => h.label), DOW, m.hourGrid('net')), 'Net sales; see the scale below', wide),
         chart('Sales round the clock', C.radial(H.map((h) => ({ name: h.label, value: h.net, hot: h === peak }))), 'Busiest hour highlighted'),
         chart('Sales by hour', C.columns(H.map((h) => ({ name: h.label, value: h.net }))), 'Net sales in the period', wide),
         chart('Part of the day', C.rose(part), 'Share of net sales'),
@@ -143,7 +143,7 @@ export const footfall = {
         chart('Conversion', C.gauge(T.conv, 'of visitors buy', { max: 1 }), 'Bills ÷ visitors'),
         chart('Visitors by branch', C.pictorial(bItems(m, 'visitors')), 'Each figure is an equal share of visitors', wide),
         chart('Out of every 100 visitors', C.waffle([{ name: 'Buy', value: T.bills }, { name: 'Leave without buying', value: missed, color: 'mute' }]), 'One square is 1%'),
-        chart('Visitors by hour and weekday', C.heatmap(H.map((h) => h.label), DOW, m.hourGrid('visitors'), 'num'), 'Darker means more visitors', wide),
+        chart('Visitors by hour and weekday', C.heatmap(H.map((h) => h.label), DOW, m.hourGrid('visitors'), 'num'), 'See the scale below visitors', wide),
         chart('Conversion by branch', C.rings(sortBy(m.branches, 'conv', 1).map((b) => ({ name: b.name, value: b.conv, hot: b.selected }))), 'Outer ring is the best'),
         chart('Do more visitors mean more sales?', C.scatter(d.map((r) => ({ name: r.label, x: r.visitors, y: r.net })), 'Visitors', 'Net sales', 'num', 'inr'), 'Each dot is one day'),
         chart('Conversion by hour', C.line(H.map((h) => h.label), [{ name: 'Conversion', data: vals(H, 'conv') }], 'pct', { smooth: true, scale: true }), 'Dips show when queues or stock may lose buyers'),

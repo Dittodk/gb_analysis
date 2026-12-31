@@ -22,18 +22,25 @@ async function call(path, options = {}) {
 }
 
 let savedMeta
-export const isSignedIn = () => usingDummyData || !!localStorage.getItem('gb.token')
+// Demo sign-in for dummy data only. It ships inside the page, so it protects nothing: real figures need the API.
+const DEMO = { username: 'gbadmin', password: 'gb@1988' }
+
+export const isSignedIn = () => !!localStorage.getItem('gb.token')
 /** Drops the token and tells the app to show the sign-in page. */
 function forget() {
   savedMeta = undefined
   localStorage.removeItem('gb.token')
   dispatchEvent(new Event('gb:signed-out'))
 }
-export async function signIn(email, password) {
-  const { token } = await call('/api/v1/login', { method: 'POST', body: JSON.stringify({ email, password }) })
+export async function signIn(username, password) {
+  if (usingDummyData) {
+    if (username.toLowerCase() !== DEMO.username || password !== DEMO.password) throw new Error('The username or password is not correct.')
+    return localStorage.setItem('gb.token', 'demo')
+  }
+  const { token } = await call('/api/v1/login', { method: 'POST', body: JSON.stringify({ username, password }) })
   localStorage.setItem('gb.token', token)
 }
-export const signOut = () => call('/api/v1/logout', { method: 'POST' }).catch(() => {}).finally(forget)
+export const signOut = () => usingDummyData ? forget() : call('/api/v1/logout', { method: 'POST' }).catch(() => {}).finally(forget)
 
 export async function getMeta() {
   if (savedMeta) return savedMeta

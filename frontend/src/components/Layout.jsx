@@ -28,7 +28,7 @@ export default function Layout({ f, branch, branches, meta, range, theme, setThe
       <a className="skip" href="#main">Skip to the page</a>
       <aside className={open ? 'side open' : 'side'} id="menu">
         <div className="brand">
-          <svg viewBox="0 0 32 32" width="34" height="34" aria-hidden="true"><path d="M4 23C4 12.5 9 7 16 7s12 5.5 12 16z" fill="#f4a259" /><path d="M10.5 13l2.5 5M15.5 11.500l2.5 5M20.5 13l2 4.5" stroke="#0d2a4d" strokeWidth="1.9" strokeLinecap="round" /></svg>
+          <img src="/logo.png" alt="" width="56" height="56" />
           <div><strong>Ganga Bakers</strong><span>Business Analysis</span></div>
           <button className="icon close" onClick={() => setOpen(false)} aria-label="Close menu"><X size={20} /></button>
         </div>
@@ -76,7 +76,7 @@ export default function Layout({ f, branch, branches, meta, range, theme, setThe
           <span className="when">{range && f.period !== 'custom' && (range.from === range.to ? fmtDate(range.to) : `${fmtDate(range.from)} – ${fmtDate(range.to)}`)}</span>
           {usingDummyData && <span className="tag" title="Figures are made up until the webhook API is connected">Dummy data</span>}
           <button className="icon" onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')} aria-label={theme === 'dark' ? 'Use light colours' : 'Use dark colours'}>{theme === 'dark' ? <Sun size={20} /> : <Moon size={20} />}</button>
-          {!usingDummyData && <button className="icon" onClick={signOut} aria-label="Sign out" title="Sign out"><LogOut size={20} /></button>}
+          <button className="icon" onClick={signOut} aria-label="Sign out" title="Sign out"><LogOut size={20} /></button>
         </header>
         <main id="main" tabIndex={-1} className={busy ? 'busy' : ''} aria-busy={busy}>{children}</main>
       </div>
