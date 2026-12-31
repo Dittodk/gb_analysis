@@ -11,7 +11,7 @@ export default function Login({ onDone }) {
   }
   return (
     <main className="login">
-      <div className="wall"><img src="/logo-white.png" alt="Ganga Bakery &amp; Sweets, since 1988" width="462" height="462" /></div>
+      <div className="wall"><img src="/logo-3d.webp" alt="Ganga Bakery &amp; Sweets, since 1988" width="1120" height="1120" /></div>
       <form onSubmit={submit}>
         <h1>Business Analysis</h1>
         <p>Sales, stock, footfall and accounts for all nine branches.</p>
