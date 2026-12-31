@@ -3,6 +3,7 @@ import { NavLink, useLocation } from 'react-router-dom'
 import { LayoutDashboard, Clock, BadgePercent, Croissant, ClipboardCheck, Footprints, FileText, Target, ChevronDown, Menu, X, Moon, Sun, Store, CalendarDays, LogOut } from 'lucide-react'
 import { GROUPS } from '../reports/index.js'
 import { PERIODS } from '../lib/dates.js'
+import Select from './Select.jsx'
 import { signOut, usingDummyData } from '../data/api.js'
 
 const SECTIONS = [
@@ -55,17 +56,9 @@ export default function Layout({ f, branch, branches, meta, range, theme, setThe
       <div className="body">
         <header className="top">
           <button className="icon burger" onClick={() => setOpen(true)} aria-label="Open menu" aria-expanded={open} aria-controls="menu"><Menu size={22} /></button>
-          <label className="pick branch"><Store size={18} aria-hidden="true" /><span className="sr">Branch</span>
-            <select value={branch} onChange={(e) => f.setBranch(e.target.value)}>
-              <option value="all">All branches</option>
-              {branches?.map((b) => <option key={b.id} value={b.id}>{b.name}</option>)}
-            </select>
-          </label>
-          <label className="pick"><CalendarDays size={18} aria-hidden="true" /><span className="sr">Period</span>
-            <select value={f.period} onChange={(e) => f.set({ period: e.target.value === '30d' ? null : e.target.value, from: e.target.value === 'custom' ? range?.from : null, to: e.target.value === 'custom' ? range?.to : null })}>
-              {PERIODS.map(([k, l]) => <option key={k} value={k}>{l}</option>)}
-            </select>
-          </label>
+          <Select className="branch" label="Branch" icon={Store} value={branch} onChange={f.setBranch} options={[['all', 'All branches'], ...(branches || []).map((b) => [b.id, b.name])]} />
+          <Select label="Period" icon={CalendarDays} value={f.period} options={PERIODS}
+            onChange={(p) => f.set({ period: p === '30d' ? null : p, from: p === 'custom' ? range?.from : null, to: p === 'custom' ? range?.to : null })} />
           {f.period === 'custom' && range && (
             <div className="dates">
               <input type="date" aria-label="From" value={range.from} min={meta.dataStart} max={meta.asOf} onChange={(e) => e.target.value && f.set({ from: e.target.value, to: range.to })} />

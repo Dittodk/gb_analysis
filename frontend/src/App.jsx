@@ -13,6 +13,7 @@ import ReportsIndex from './components/ReportsIndex.jsx'
 import Targets from './components/Targets.jsx'
 import Login from './components/Login.jsx'
 import Counter from './components/Counter.jsx'
+import SummaryChat from './components/SummaryChat.jsx'
 import { inr, pct } from './lib/format.js'
 import { growth } from './lib/model.js'
 
@@ -71,6 +72,7 @@ function Main() {
           </Routes>
         )}
       </Layout>
+      {snap && <SummaryChat snap={snap} />}
     </ThemeContext.Provider>
   )
 }
